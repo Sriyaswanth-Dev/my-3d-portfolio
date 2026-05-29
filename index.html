@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miniature Artist & 3D Designer | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- கூகுள் ஃபான்ட்ஸ் (Font) மற்றும் ஐகான்கள் -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=poppins:wght@700&family=poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+<style>
+    
+    /* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #0b0f19; /* Modern Futuristic Dark Theme */
+    color: #e2e8f0;
+    overflow-x: hidden;
+}
+
+/* Header & Navbar */
+header {
+    background-color: rgba(11, 15, 25, 0.85);
+    backdrop-filter: blur(10px);
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+header .logo {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+header .logo span {
+    color: #ff6b6b;
+}
+
+header nav a {
+    color: #94a3b8;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+header nav a:hover {
+    color: #ff6b6b;
+}
+
+/* Hero Section with Text Animation */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    background: radial-gradient(circle at center, #1e293b 0%, #0b0f19 70%);
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+    animation: fadeInUp 1.2s ease-out;
+}
+
+.gradient-text {
+    background: linear-gradient(45deg, #ff6b6b, #ffbe76);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-content p {
+    font-size: 18px;
+    color: #94a3b8;
+    margin: 20px 0 30px 0;
+    max-width: 600px;
+    animation: fadeInUp 1.5s ease-out;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #ff6b6b, #ffbe76);
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: inline-block;
+    animation: fadeInUp 1.8s ease-out;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+}
+
+/* Sections Styling */
+section {
+    padding: 100px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h2 {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 10px;
+    color: white;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 50px;
+    font-size: 14px;
+}
+
+.about-section {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 60px 40px;
+}
+
+.about-container p {
+    font-size: 18px;
+    color: #cbd5e1;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
+/* 3D Card Grid Layout */
+.gallery-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+/* Advanced 3D Hover Effect Physics */
+.card-3d {
+    background: transparent;
+    width: 320px;
+    height: 420px;
+    perspective: 1000px; /* Creates the 3D space */
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #1e293b;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.6s ease;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* The 3D Pop-out rotation when hovering */
+.card-3d:hover .card-inner {
+    transform: rotateX(10deg) rotateY(-10deg) translateZ(10px);
+    box-shadow: 20px 20px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 107, 107, 0.2);
+}
+
+.card-inner img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card-3d:hover .card-inner img {
+    transform: scale(1.05);
+}
+
+.card-info {
+    padding: 20px;
+    transform: translateZ(30px); /* Pushes the text forward in 3D space */
+}
+
+.card-info h3 {
+    font-size: 18px;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.card-info p {
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.5;
+}
+
+/* Contact Section */
+.contact-section {
+    text-align: center;
+}
+
+.contact-section p {
+    color: #94a3b8;
+    margin-bottom: 25px;
+}
+
+.email-link {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 2px dashed #ffbe76;
+    transition: color 0.3s, border-color 0.3s;
+    background: linear-gradient(45deg, #ff6a6a, #ffdd80);
+    padding:10px;
+    border-radius: 30px;
+    font-family: poppins, sans-serif;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+    
+}
+
+.email-link:hover {
+    color: #ff6b6b;
+    border-color: #ff6b6b;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #64748b;
+    font-size: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Keyframe Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive adjust for mobile view */
+@media (max-width: 768px) {
+    header { padding: 15px 20px; }
+    header nav a { margin-left: 12px; font-size: 14px; }
+    .hero-content h1 { font-size: 32px; }
+    .card-3d { width: 100%; max-width: 340px; }
+}
+
+</style>
+    
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <div class="logo"><span>⚡Miniatures</span></div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#gallery">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section with Smooth Fade-in Animation -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>💡Bringing Imagination <br><span class="gradient-text">Into Reality</span></h1>
+            <p>15-Year-Old Creator 🧑‍💻specializing in Cardboard Miniature Crafting about TN vehicles.</p>
+            <a href="#gallery" class="btn-primary">🧭Explore My Works !!</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="about-container">
+            <h2>About Me</h2>
+            <p>🌟I am a passionate digital and physical creator. I loves converting digital 3D designs into real-world cardboard miniatures, blending high-tech imagination with handmade precision. Every piece is crafted with extreme attention to detail⚙️.</p>
+        </div>
+    </section>
+
+    <!-- Gallery Section with 3D Card Effects -->
+    <section id="gallery" class="gallery-section">
+        <h2>💡My Creations</h2>
+        <p class="subtitle">Hover over the cards to experience the 3D effect</p>
+        
+        <div class="gallery-grid">
+            
+            <!-- Project 1 -->
+            <div class="card-3d">
+                <div class="card-inner">
+                    <img src="content://com.android.externalstorage.documents/tree/primary%3Aminiature-portfolio/document/primary%3Aminiature-portfolio%2Fproject1.jpg" alt="Cardboard House">
+                    <div class="card-info">
+                        <h3>Miniature bus🚌</h3>
+                        <p>⭐A detailed realistic bus model built entirely from scratch using recycled cardboard.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="card-3d">
+                <div class="card-inner">
+                    <img src="content://com.android.externalstorage.documents/tree/primary%3Aminiature-portfolio/document/primary%3Aminiature-portfolio%2Fproject2.jpg" alt="Miniature Vehicle">
+                    <div class="card-info">
+                        <h3>Miniature Vehicle Design</h3>
+                        <p>⭐Custom handmade scale model vehicle focusing on complex structures and physics.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="card-3d">
+                <div class="card-inner">
+                    <img src="content://com.android.externalstorage.documents/tree/primary%3Aminiature-portfolio/document/primary%3Aminiature-portfolio%2Fproject3.jpg" alt="3D Environment">
+                    <div class="card-info">
+                        <h3>3D truck Model</h3>
+                        <p>⭐3D vehicle models based by TN vehicles with working models.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <h2>⚡Let's Connect</h2>
+        <p>Interested in my models or want to collaborate on a design project? Drop me a message!</p>
+        
+        <a href="mailto:miniatures777@gmail.com" class="email-link">📩Send an Email</a>
+        
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Crafted with Passion | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
